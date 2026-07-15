@@ -1,0 +1,4 @@
+interface:
+  display_name: "GoalLint"
+  short_description: "Draft and verify evidence-ready Codex goals"
+  default_prompt: "Use $goallint to turn this task into a concise, verifiable Codex goal."

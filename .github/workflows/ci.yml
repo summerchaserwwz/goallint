@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: python -m pip install . ruff
+      - name: Check style
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Exercise public CLI
+        run: |
+          goallint --version
+          goallint inspect . --json
+          goallint build examples/release.goal.json --format objective

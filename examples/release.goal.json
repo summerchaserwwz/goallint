@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "language": "en",
+  "outcome": "Prepare release 0.1.0 so a clean Python 3.9+ environment can install and use GoalLint from GitHub.",
+  "working_set": {
+    "include": [
+      "src/goallint/",
+      "tests/",
+      "README.md",
+      "README.zh-CN.md",
+      "pyproject.toml"
+    ],
+    "exclude": [
+      "publishing to a package index",
+      "features not documented for 0.1.0"
+    ]
+  },
+  "kickoff": [
+    "Inspect pyproject.toml, the public CLI help, and the release documentation."
+  ],
+  "rules": [
+    "Keep the runtime dependency list empty.",
+    "Do not weaken tests to make the release pass."
+  ],
+  "evidence": [
+    "`python -m unittest discover -s tests -v` exits 0 with no skipped tests.",
+    "`python -m goallint build examples/release.goal.json --format objective` exits 0.",
+    "A clean virtual environment can install the built package and run `goallint --version`."
+  ],
+  "halt_conditions": [
+    "A required fix would introduce a runtime dependency.",
+    "The package cannot be installed on the declared minimum Python version."
+  ],
+  "token_budget": 50000
+}
